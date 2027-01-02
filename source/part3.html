@@ -1,0 +1,151 @@
+<style>
+.tabs{display:flex;border-bottom:1px solid #dde6ee;background:#f7fafc}
+.tab{padding:1.3mm 3mm;font-size:8pt;color:#4a5b6c;border-right:1px solid #e4ecf3}
+.tab.on{background:#fff;font-weight:700;color:#1557b0;box-shadow:inset 0 -2px 0 #1557b0}
+</style>
+
+<!-- ============ 7 STEP 5 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">5</div>
+    <div>
+      <h2>تأكيد الـ NAT</h2>
+      <p class="sub">القاعدة اللي بتخلي كل الأجهزة تخرج على الإنترنت.</p>
+    </div>
+  </div>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Firewall</span></div>
+    <div class="tabs">
+      <span class="tab">Filter Rules</span><span class="tab on">NAT</span><span class="tab">Mangle</span><span class="tab">Raw</span><span class="tab">Service Ports</span>
+    </div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:44mm">Comment</span><span style="width:16mm">Chain</span><span style="width:26mm">Out. Interface</span><span>Action</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:44mm;font-weight:700">defconf: masquerade</span>
+        <span style="width:16mm">srcnat</span>
+        <span style="width:26mm">ether1</span>
+        <span style="color:#0d9488;font-weight:700">masquerade</span>
+        <span class="pin">1</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = القاعدة دي لازم تكون موجودة. لو موجودة، خلاص — عدّي للخطوة اللي بعدها.</p>
+
+  <ol class="steps">
+    <li>روح <span class="k">IP</span> ← <span class="k">Firewall</span> ← تبويب <span class="k">NAT</span>.</li>
+    <li>لو لقيت سطر <span class="k">defconf: masquerade</span> و <span class="k">Out. Interface</span> = <span class="k">ether1</span>، يبقى تمام.</li>
+    <li>لو مش موجود: دوس <span class="k">+</span>، وفي تبويب <span class="k">General</span> اختار <span class="k">Chain</span> = <span class="k">srcnat</span> و <span class="k">Out. Interface</span> = <span class="k">ether1</span>.</li>
+    <li>روح تبويب <span class="k">Action</span>، واختار <span class="k">Action</span> = <span class="k">masquerade</span>، وبعدين <span class="k">Apply</span> و <span class="k">OK</span>.</li>
+  </ol>
+
+  <div class="note"><b>ليه الخطوة دي؟</b> الأجهزة اللي على شبكتك عناوينها داخلية. القاعدة دي بتخلي الراوتر يخرج بالإنترنت بعنوانه هو، ويوزّع الردود على الأجهزة تاني. من غيرها الواي فاي هيشتغل والشبكة هتظهر، بس مفيش نت.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٥ — الـ NAT</span><span>٧</span></div>
+</div>
+
+<!-- ============ 8 STEP 6 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">6</div>
+    <div>
+      <h2>الواي فاي: شبكة 2.4 وشبكة 5</h2>
+      <p class="sub">باسورد قوي، واسمين مختلفين تعرف تفرّق بينهم.</p>
+    </div>
+  </div>
+
+  <h3>أولًا: الباسورد</h3>
+  <ol class="steps" style="margin-bottom:2mm">
+    <li><span class="k">Wireless</span> ← تبويب <span class="k">Security Profiles</span> ← دوس مرتين على <span class="k">default</span>.</li>
+    <li>في <span class="k">WPA2 Pre-Shared Key</span> اكتب الباسورد اللي هتستخدمه.</li>
+    <li>في <span class="k">Authentication Types</span> سيب <span class="k">wpa2-psk</span> بس، وبعدين <span class="k">Apply</span> و <span class="k">OK</span>.</li>
+  </ol>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Security Profile &lt;default&gt;</span></div>
+    <div class="tabs"><span class="tab on">General</span><span class="tab">Static Keys</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Mode</span><span class="fld wide">dynamic keys</span></div>
+      <div class="row"><span class="lbl">Auth. Types</span><span class="fld wide" style="display:flex;gap:3mm;align-items:center">
+        <span style="display:flex;gap:1mm;align-items:center"><span class="chk"></span>wpa-psk</span>
+        <span class="tg" style="display:flex;gap:1mm;align-items:center;padding:.3mm 1mm"><span class="chk on"></span>wpa2-psk<span class="pin">1</span></span>
+      </span></div>
+      <div class="row"><span class="lbl">Pre-Shared Key</span><span class="fld wide tg"><span class="pin">2</span>&nbsp;••••••••••</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:2mm;gap:2mm"><span class="btn">Cancel</span><span class="btn pri">Apply</span></div>
+    </div>
+  </div>
+  <p class="cap">١ = wpa2 بس &nbsp;·&nbsp; ٢ = الباسورد.</p>
+
+  <h3 style="margin-top:2mm">ثانيًا: اسم كل شبكة</h3>
+  <ol class="steps">
+    <li><span class="k">Wireless</span> ← تبويب <span class="k">Interfaces</span> ← دوس مرتين على <span class="k">wlan1</span>.</li>
+    <li>في خانة <span class="k">SSID</span> اكتب اسم شبكة 2.4 (مثال: <span class="k">Cafe-2.4</span>)، وسيب <span class="k">Security Profile</span> = <span class="k">default</span> ← <span class="k">Apply</span>.</li>
+    <li>اعمل نفس الحاجة مع <span class="k">wlan2</span>، بس باسم مختلف (مثال: <span class="k">Cafe-5G</span>).</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Wireless</span></div>
+    <div class="tabs"><span class="tab on">Interfaces</span><span class="tab">Security Profiles</span><span class="tab">Access List</span><span class="tab">Registration</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:18mm">Name</span><span style="width:40mm">SSID</span><span style="width:26mm">Security Profile</span><span>Band</span>
+      </div>
+      <div class="row tg" style="padding:1.2mm 0"><span style="width:18mm;font-weight:700">wlan1</span><span style="width:40mm">Cafe-2.4</span><span style="width:26mm">default</span><span>2GHz-b/g/n<span class="pin">1</span></span></div>
+      <div class="row tg" style="padding:1.2mm 0"><span style="width:18mm;font-weight:700">wlan2</span><span style="width:40mm">Cafe-5G</span><span style="width:26mm">default</span><span>5GHz-a/n/ac<span class="pin">2</span></span></div>
+    </div>
+  </div>
+  <p class="cap">١ و ٢ = الاتنين ليهم نفس الباسورد، وأي واحد فيهم بيطلّع نت.</p>
+
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٦ — الواي فاي</span><span>٨</span></div>
+</div>
+
+<!-- ============ 9 STEP 7 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">7</div>
+    <div>
+      <h2>الساعة والتوقيت</h2>
+      <p class="sub">ساعة مظبوطة معناها لوجات مفهومة وشهادات شغالة.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><span class="k">System</span> ← <span class="k">Clock</span>.</li>
+    <li>في <span class="k">Time Zone</span> اختار <span class="k">Africa/Cairo</span> (أو القاهرة لو مكتوبة كده) ← <span class="k">Apply</span>.</li>
+    <li>بعدها <span class="k">System</span> ← <span class="k">NTP Client</span>، وعلّم على <span class="k">Enabled</span>.</li>
+    <li>لو خانة <span class="k">Servers</span> فاضية، اكتب <span class="k">pool.ntp.org</span> ← <span class="k">Apply</span>.</li>
+    <li>ارجع لـ <span class="k">Clock</span> وتأكد إن الوقت بقى صح (لو لسه غلط، استنى دقيقة).</li>
+  </ol>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Clock</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Time</span><span class="fld wide">15:24:07</span></div>
+      <div class="row"><span class="lbl">Date</span><span class="fld wide">jan/01/2027</span></div>
+      <div class="row"><span class="lbl">Time Zone</span><span class="fld wide tg"><span class="pin">1</span>&nbsp;Africa/Cairo</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:2mm;gap:2mm"><span class="btn">Cancel</span><span class="btn pri">Apply</span></div>
+    </div>
+  </div>
+  <p class="cap">١ = المنطقة الزمنية.</p>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">NTP Client</span></div>
+    <div class="wpane">
+      <div class="row"><span class="chk on"></span><span class="tg" style="display:inline-flex;padding:.4mm 1mm"><span class="pin">2</span></span><span style="font-size:8.5pt">Enabled</span></div>
+      <div class="row"><span class="lbl">Mode</span><span class="fld">unicast</span></div>
+      <div class="row"><span class="lbl">Servers</span><span class="fld wide tg"><span class="pin">3</span>&nbsp;pool.ntp.org</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:2mm;gap:2mm"><span class="btn">Cancel</span><span class="btn pri">Apply</span></div>
+    </div>
+  </div>
+  <p class="cap">٢ = فعّلها &nbsp;·&nbsp; ٣ = سيرفر الوقت.</p>
+
+  <div class="tip"><b>ليه؟</b> لو الساعة غلط، اللوجات بتتقرا بالمقلوب، وسجلات الواي فاي بتتلخبط. ولو عملت شبكة ضيوف أو صفحة دخول بعدين، الشهادات محتاجة وقت صح.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٧ — الساعة</span><span>٩</span></div>
+</div>

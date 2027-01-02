@@ -1,0 +1,131 @@
+<!-- ============ 10 STEP 8 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">8</div>
+    <div>
+      <h2>الاختبار</h2>
+      <p class="sub">أهم خطوة: نتأكد إن الشغل كله ماشي، قبل ما تسيب الراوتر.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>من الموبايل، افتح الواي فاي واختار شبكة <b>2.4</b>، واكتب الباسورد.</li>
+    <li>افتح أي موقع. لو فتح، يبقى الشبكة دي شغالة.</li>
+    <li>اقفل الواي فاي وافتحه تاني، واختار شبكة <b>5</b>، وجرّب موقع تاني.</li>
+    <li>ارجع للابتوب: <span class="k">IP</span> ← <span class="k">DHCP Server</span> ← تبويب <span class="k">Leases</span>. المفروض تلاقي الموبايل واخد IP.</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">DHCP Server</span></div>
+    <div class="tabs"><span class="tab">DHCP</span><span class="tab on">Leases</span><span class="tab">Networks</span><span class="tab">Options</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:34mm">Address</span><span style="width:30mm">MAC Address</span><span style="width:24mm">Host Name</span><span>Status</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:34mm;font-weight:700">192.168.88.254</span>
+        <span style="width:30mm">A4:2B:8C:..:7F</span>
+        <span style="width:24mm">iPhone</span>
+        <span style="color:#0d9488;font-weight:700">bound<span class="pin">1</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = الموبايل ظهر في القايمة وواخد عنوان — يبقى الراوتر شايفه وبيديله IP.</p>
+
+  <table class="tbl">
+    <tr><th style="width:55%">اللي بتشوفه</th><th>معناه</th></tr>
+    <tr><td>الموبايل واخد IP والموقع بيفتح</td><td>تمام — خلّصت</td></tr>
+    <tr><td>الموبايل واخد IP والموقع مش بيفتح</td><td>راجع NAT (خطوة ٥) وكابل الشركة (خطوة ٤)</td></tr>
+    <tr><td>الموبايل مش واخد IP خالص</td><td>راجع DHCP Server على <span class="k">bridge</span> والواي فاي جوّه الـ bridge</td></tr>
+  </table>
+
+  <div class="tip"><b>اختبار سريع كمان:</b> من اللابتوب وأنت متصل بالراوتر، جرّب تفتح موقع. لو اللابتوب فتح والموبايل لأ، المشكلة في الواي فاي مش في الإنترنت.</div>
+  <div class="note"><b>أنهي شبكة لأجهزة إيه؟</b> 2.4 بيوصل أبعد، و5 أسرع بس مداه أقصر. خلي القريب على 5، والبعيد على 2.4.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٨ — الاختبار</span><span>١٠</span></div>
+</div>
+
+<!-- ============ 11 STEP 9 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num opt">9</div>
+    <div>
+      <h2>تغيير عنوان الراوتر <span style="font-size:11pt;color:#0d9488">(اختياري)</span></h2>
+      <p class="sub">لو عايز عنوان غير 192.168.88.1 — مثلاً عشان ميتعارضش مع شبكة تانية.</p>
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:0"><b>اقرا الأول:</b> التغيير ده بيفصل الـ Winbox عنك في الآخر — ده طبيعي، هترجع تدخل بالعنوان الجديد. ولو سبت خطوة ناقصة، هتحتاج تدخل بالـ MAC من <span class="k">Neighbors</span>. لو مش محتاجه، سيبه زي ما هو وعدّي.</div>
+
+  <ol class="steps" style="margin-top:4mm">
+    <li><b>الأول</b> — <span class="k">IP</span> ← <span class="k">Pool</span>: دوس مرتين على الـ pool اللي موجود، وغيّر <span class="k">Addresses</span> لـ <span class="k">192.168.10.10-192.168.10.254</span> ← <span class="k">Apply</span>.</li>
+    <li><b>بعدها</b> — <span class="k">IP</span> ← <span class="k">DHCP Server</span> ← تبويب <span class="k">Networks</span>: غيّر <span class="k">Address</span> لـ <span class="k">192.168.10.0/24</span> و <span class="k">Gateway</span> لـ <span class="k">192.168.10.1</span> ← <span class="k">Apply</span>.</li>
+    <li><b>في الآخر</b> — <span class="k">IP</span> ← <span class="k">Addresses</span>: دوس مرتين على <span class="k">192.168.88.1/24</span>، وغيّرها لـ <span class="k">192.168.10.1/24</span> ← <span class="k">Apply</span>.</li>
+    <li>هتلاقي Winbox قفل. افتحه تاني واكتب <span class="k">192.168.10.1</span>.</li>
+  </ol>
+
+  <div class="win" style="max-width:130mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Address List</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:44mm">Address</span><span style="width:24mm">Network</span><span>Interface</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:44mm;font-weight:700">192.168.88.1/24</span>
+        <span style="width:24mm">192.168.88.0</span>
+        <span>bridge<span class="pin">1</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = العنوان ده هو اللي بتغيّره في الخطوة الأخيرة.</p>
+
+  <div class="note"><b>ليه بالترتيب ده؟</b> لو غيّرت عنوان الراوتر الأول، هتقطع الاتصال بيه قبل ما تكمّل باقي الخطوات. فبنعدّل الـ pool والشبكة الأول، وعنوان الراوتر في الآخر.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٩ — تغيير العنوان</span><span>١١</span></div>
+</div>
+
+<!-- ============ 12 PROBLEMS ============ -->
+<div class="page">
+  <div class="step-head" style="border-bottom:2px solid #eef3f8">
+    <div class="num" style="background:#b42318;font-size:22pt">!</div>
+    <div>
+      <h2>لو حصلت مشكلة</h2>
+      <p class="sub">أشهر ٥ حالات، وحلّها في سطرين.</p>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="q">الراوتر مش ظاهر في Winbox</div>
+    <p class="a">دوس <span class="k">Neighbors</span> وادخل بالـ MAC. وتأكد إن كابل اللابتوب في <span class="k">ether2–ether5</span> مش <span class="k">ether1</span>. وجرّب تقفل الواي فاي على اللابتوب عشان ميدوّرش على شبكة تانية.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">الواي فاي شغال بس مفيش إنترنت</div>
+    <p class="a">شوف <span class="k">IP</span> ← <span class="k">DHCP Client</span>: لازم <span class="k">ether1</span> يبقى <span class="k">bound</span>. وشوف <span class="k">IP</span> ← <span class="k">Firewall</span> ← <span class="k">NAT</span>: لازم قاعدة <span class="k">masquerade</span> على <span class="k">ether1</span>. الاتنين تمام ومافيش نت؟ يبقى المشكلة من الشركة.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">الموبايل واخد عنوان 169.254.x.x</div>
+    <p class="a">معناها إنه مش لاقي سيرفر DHCP. شوف <span class="k">IP</span> ← <span class="k">DHCP Server</span>: لازم يكون فيه سيرفر على <span class="k">bridge</span>. وشوف <span class="k">Bridge</span> ← <span class="k">Ports</span>: <span class="k">wlan1</span> و <span class="k">wlan2</span> لازم يكونوا جوّه الـ bridge.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">النت بطيء أو بيقطع على 2.4</div>
+    <p class="a">من <span class="k">Wireless</span> ← <span class="k">wlan1</span>: خلي <span class="k">Channel Width</span> = <span class="k">20MHz</span>، وغيّر <span class="k">Frequency</span> لقناة بعيدة عن زحمة (1 أو 6 أو 11). الأجهزة القريبة خلّيها على 5.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">نسيت باسورد admin</div>
+    <p class="a">مفيش استرجاع. افصل الكهربا، دوس زرار <span class="k">reset</span> وانت بتحط الكهربا تاني، وفضل داسي لحد ما لمبة الواي فاي ترمش، وبعدها سيبها. الراوتر هيرجع لضبط المصنع — ابدأ من الخطوة ١.</p>
+  </div>
+
+  <div class="tip" style="margin-top:4mm"><b>قاعدة عامة:</b> أي حاجة مش شغالة، ابدأ من الأول بالترتيب: كابل الشركة في <span class="k">ether1</span> ← <span class="k">DHCP Client</span> واخد IP ← <span class="k">NAT</span> موجود ← الواي فاي جوّه الـ <span class="k">bridge</span>. ٩٠٪ من المشاكل بتتحل في الأربع نقط دول.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>لو حصلت مشكلة</span><span>١٢</span></div>
+</div>
+
+</body>
+</html>

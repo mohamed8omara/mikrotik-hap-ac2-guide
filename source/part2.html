@@ -1,0 +1,186 @@
+<!-- ============ 3 STEP 1 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">1</div>
+    <div>
+      <h2>ضبط المصنع من Winbox</h2>
+      <p class="sub">نمسح الإعداد القديم المتلخبط ونرجع الراوتر زي ما طلع من الكرتونة.</p>
+    </div>
+  </div>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="wdot"></span><span class="ttl">Winbox — 192.168.88.1</span></div>
+    <div class="wbody">
+      <div class="wtree">
+        <div class="ti">Quick Set</div>
+        <div class="ti">Interfaces</div>
+        <div class="ti">Wireless</div>
+        <div class="ti">Bridge</div>
+        <div class="ti">IP</div>
+        <div class="ti">System</div>
+        <div class="ti ind">Identity</div>
+        <div class="ti ind">Clock</div>
+        <div class="ti ind">Users</div>
+        <div class="ti ind on tg"><span class="pin">1</span><span>Reset Configuration</span></div>
+        <div class="ti">Files</div>
+        <div class="ti">Log</div>
+      </div>
+      <div class="wpane" style="background:#fbfdfe;color:#8fa3b5;font-size:9pt;display:flex;align-items:center;justify-content:center">
+        (نافذة الراوتر)
+      </div>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>في Winbox، من القائمة اللي على الشمال، اضغط <span class="k">System</span> عشان تتفتح.</li>
+    <li>دوس <span class="k">Reset Configuration</span> — هتفتح نافذة صغيرة.</li>
+    <li>سيب الخيارات زي ما هي. <b>مهم:</b> خلي <span class="k">No Default Configuration</span> من غير علامة، عشان الراوتر يرجع بإعداداته الافتراضية (وفيها 192.168.88.1).</li>
+    <li>دوس الزرار الأحمر <span class="k">Reset Configuration</span>، وبعدين <span class="k">OK</span>.</li>
+    <li>استنى دقيقة تقريبًا لحد ما الراوتر يرجع يشتغل، وقفل Winbox وافتحه تاني.</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Reset Configuration</span></div>
+    <div class="wpane">
+      <div class="row"><span class="tg" style="display:inline-flex;align-items:center;gap:1.5mm;padding:.4mm 1mm"><span class="chk"></span><span class="pin">2</span></span><span style="font-size:8.5pt">No Default Configuration</span></div>
+      <div class="row"><span class="chk"></span><span style="font-size:8.5pt">Do Not Backup</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:3mm;gap:2mm">
+        <span class="btn">Cancel</span>
+        <span class="btn red tg"><span class="pin">3</span>&nbsp;Reset Configuration</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">٢ = تسيبها فاضية &nbsp;·&nbsp; ٣ = الزرار الأحمر اللي بيعمل الريسِت.</p>
+
+  <div class="spacer"></div>
+  <div class="tip"><b>لو مش لاقي الراوتر بعد الريسِت:</b> افتح Winbox، دوس <span class="k">Neighbors</span>، هتلاقي الراوتر بالـ MAC — دوس عليه وهيدخّلك على طول.</div>
+  <div class="foot"><span>الخطوة ١ — ضبط المصنع</span><span>٣</span></div>
+</div>
+
+<!-- ============ 4 STEP 2 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">2</div>
+    <div>
+      <h2>الدخول الأول</h2>
+      <p class="sub">ندخل على الراوتر بعنوانه الافتراضي، من غير باسورد.</p>
+    </div>
+  </div>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Winbox</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Connect To</span><span class="fld wide tg"><span class="pin">1</span>&nbsp;192.168.88.1</span></div>
+      <div class="row"><span class="lbl">Login</span><span class="fld">admin</span></div>
+      <div class="row"><span class="lbl">Password</span><span class="fld" style="color:#9aa9b7">(سيبها فاضية)</span></div>
+      <div class="row" style="margin-top:3mm;gap:2mm">
+        <span class="btn pri tg"><span class="pin">2</span>&nbsp;Connect</span>
+        <span class="btn">Neighbors</span>
+        <span class="btn">Saved</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = العنوان &nbsp;·&nbsp; ٢ = اضغط Connect.</p>
+
+  <ol class="steps">
+    <li>وصّل كابل الشبكة من اللابتوب في أي بورت من <span class="k">ether2</span> لـ <span class="k">ether5</span>. <b>مش ether1</b> — ده بيتحجز لكابل الشركة في الخطوة ٤.</li>
+    <li>افتح Winbox. في خانة <span class="k">Connect To</span> اكتب <span class="k">192.168.88.1</span>.</li>
+    <li>في <span class="k">Login</span> اكتب <span class="k">admin</span>، وسيب <span class="k">Password</span> فاضية.</li>
+    <li>دوس <span class="k">Connect</span>. أول مرة ممكن Winbox يقولك إن الراوتر جديد — دوس <span class="k">OK</span> وكمل.</li>
+  </ol>
+
+  <div class="note"><b>لو العنوان مش شغال:</b> اللابتوب ممكن ميكونش واخد IP من الراوتر. في الحالة دي استخدم <span class="k">Neighbors</span> من شاشة Winbox الأولى: هتلاقي الراوتر بالـ MAC بتاعه، دوس عليه وهيدخلك على طول من غير ما تكتب عنوان.</div>
+
+  <div class="warn"><b>مهم:</b> الراوتر دلوقتي من غير باسورد — أي حد على الشبكة يقدر يدخل عليه. الخطوة اللي بعدها على طول.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٢ — الدخول الأول</span><span>٤</span></div>
+</div>
+
+<!-- ============ 5 STEP 3 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">3</div>
+    <div>
+      <h2>باسورد admin</h2>
+      <p class="sub">أول حاجة بعد الدخول: تقفل الباب على حد غيرك.</p>
+    </div>
+  </div>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Password — admin</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Old Password</span><span class="fld wide" style="color:#9aa9b7">(فاضي)</span></div>
+      <div class="row"><span class="lbl">New Password</span><span class="fld wide tg"><span class="pin">1</span>&nbsp;••••••••</span></div>
+      <div class="row"><span class="lbl">Confirm</span><span class="fld wide tg"><span class="pin">2</span>&nbsp;••••••••</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:3mm;gap:2mm">
+        <span class="btn">Cancel</span>
+        <span class="btn pri tg"><span class="pin">3</span>&nbsp;Apply</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ و ٢ = نفس الباسورد في الخانتين &nbsp;·&nbsp; ٣ = Apply.</p>
+
+  <ol class="steps">
+    <li>من الشجرة: <span class="k">System</span> ← <span class="k">Password</span>.</li>
+    <li>سيب <span class="k">Old Password</span> فاضية (دلوقتي مفيش باسورد).</li>
+    <li>اكتب الباسورد الجديد في <span class="k">New Password</span>، ونفسه في <span class="k">Confirm Password</span>.</li>
+    <li>دوس <span class="k">Apply</span>، وبعدها <span class="k">OK</span>.</li>
+    <li>اكتب الباسورد في مكان آمن عندك — مش على ورقة على المكتب.</li>
+  </ol>
+
+  <div class="tip"><b>باسورد قوي:</b> ١٢ حرف على الأقل، فيهم حروف كبيرة وصغيرة وأرقام ورمز. بلاش اسم المحل أو رقم الموبايل.</div>
+
+  <div class="warn"><b>لو نسيت الباسورد بعدين:</b> مفيش طريقة ترجّعه. الحل الوحيد ضبط مصنع من زرار <span class="k">reset</span> اللي في الراوتر، وتبدأ من الخطوة ١.</div>
+
+  <div class="note"><b>طريقة تانية لنفس الحاجة:</b> <span class="k">System</span> ← <span class="k">Users</span> ← دوس مرتين على <span class="k">admin</span> ← اكتب الباسورد في الخانتين ← <span class="k">Apply</span>.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٣ — باسورد admin</span><span>٥</span></div>
+</div>
+
+<!-- ============ 6 STEP 4 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">4</div>
+    <div>
+      <h2>كابل الشركة و IP</h2>
+      <p class="sub">الراوتر ياخد إنترنت من راوتر الشركة على بورت 1.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>وصّل كابل الإنترنت الجاي من راوتر الشركة في <span class="k">ether1</span> (البورت الأول، مكتوب عليه <span class="k">1</span>).</li>
+    <li>روح <span class="k">IP</span> ← <span class="k">DHCP Client</span>.</li>
+    <li>المفروض تلاقي سطر على <span class="k">ether1</span> وحالة <span class="k">Status</span> مكتوب فيها <span class="k">bound</span>.</li>
+    <li>لو القايمة فاضية: دوس <span class="k">+</span> ← <span class="k">Interface</span>: <span class="k">ether1</span> ← <span class="k">Apply</span> ← <span class="k">OK</span>.</li>
+    <li>دوس مرتين على السطر عشان تشوف اللي الراوتر خده: <span class="k">Address</span> و <span class="k">Gateway</span>.</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">DHCP Client</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:22mm">Interface</span><span style="width:34mm">Address</span><span style="width:20mm">Status</span><span>Use Peer DNS</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:22mm;font-weight:700">ether1</span>
+        <span style="width:34mm">192.168.1.34/24</span>
+        <span style="width:20mm;color:#0d9488;font-weight:700">bound</span>
+        <span><span class="chk on"></span></span>
+        <span class="pin">1</span>
+      </div>
+      <div class="row" style="margin-top:2mm;gap:2mm">
+        <span class="btn">+</span><span class="btn">−</span><span class="btn">Enable</span><span class="btn">Comment</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = السطر ده هو اللي لازم يكون موجود وحالته <span class="k">bound</span>. الأرقام عندك هتختلف.</p>
+
+  <div class="tip"><b>لو الحالة <span class="k">searching</span> ومبتتحولش لـ bound:</b> الكابل مش واصل، أو الشركة مش بتدي IP. جرّب بورت تاني في راوتر الشركة، وشوف كابل تاني.</div>
+
+  <div class="warn"><b>خد بالك:</b> متحطّش كابل الشركة في <span class="k">ether2–ether5</span>. البورتات دي بتاعة شبكتك الداخلية، ولو الشركة بعتت IP عليها هتلخبط الراوتر.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٤ — كابل الشركة و IP</span><span>٦</span></div>
+</div>

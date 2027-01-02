@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>إعداد راوتر MikroTik من الصفر</title>
+<style>
+@page { size: A4; margin: 0; }
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+html,body{margin:0;padding:0;background:#fff}
+body{font-family:"Noto Sans Arabic","Noto Sans",sans-serif;color:#1b2733;font-size:13pt;line-height:1.75}
+.page{width:210mm;height:297mm;padding:15mm 15mm 13mm;position:relative;overflow:hidden;page-break-after:always;background:#fff;display:flex;flex-direction:column}
+.page:last-child{page-break-after:auto}
+.foot{position:absolute;bottom:7mm;left:15mm;right:15mm;display:flex;justify-content:space-between;align-items:center;font-size:8.5pt;color:#93a2b1;border-top:1px solid #e8eef3;padding-top:2.5mm}
+h1{font-size:34pt;line-height:1.25;margin:0 0 4mm;font-weight:700;letter-spacing:-.5px}
+h2{font-size:21pt;line-height:1.3;margin:0 0 1.5mm;font-weight:700}
+h3{font-size:13.5pt;margin:0 0 2mm;font-weight:700;color:#124a97}
+p{margin:0 0 3mm}
+.step-head{display:flex;align-items:flex-start;gap:5mm;margin-bottom:5mm;padding-bottom:4mm;border-bottom:2px solid #eef3f8}
+.num{width:15mm;height:15mm;border-radius:50%;background:#1557b0;color:#fff;font-size:22pt;font-weight:700;display:flex;align-items:center;justify-content:center;flex:0 0 auto;font-family:"Noto Sans",sans-serif}
+.num.opt{background:#0d9488;font-size:13pt}
+.sub{font-size:11.5pt;color:#5b6c7d;margin:0}
+ol.steps{margin:0;padding-right:6mm}
+ol.steps li{margin-bottom:3.8mm;line-height:1.65}
+ol.steps li::marker{color:#1557b0;font-weight:700}
+ul.plain{margin:0 0 3mm;padding-right:5mm}
+ul.plain li{margin-bottom:2mm;line-height:1.6}
+.k{background:#eef3f8;border:1px solid #d7e1ea;border-radius:3px;padding:0 1.6mm;font-size:.92em;white-space:nowrap;direction:ltr;display:inline-block;font-family:"Noto Sans",sans-serif}
+.tip{background:#f0f8f5;border-right:4px solid #0d9488;padding:3mm 4mm;border-radius:4px;font-size:11pt;line-height:1.7;margin-top:3mm}
+.warn{background:#fff5f2;border-right:4px solid #d92d20;padding:3mm 4mm;border-radius:4px;font-size:11pt;line-height:1.7;margin-top:3mm}
+.note{background:#f5f8fb;border-right:4px solid #93a2b1;padding:3mm 4mm;border-radius:4px;font-size:11pt;line-height:1.7;margin-top:3mm}
+.tip b,.warn b,.note b{color:#124a97}
+.spacer{flex:1}
+/* window mockup */
+.win{border:1px solid #c3d0dc;border-radius:6px;overflow:hidden;background:#fff;margin:3mm 0 1mm;direction:ltr;text-align:left;font-size:9.5pt;line-height:1.5;font-family:"Noto Sans",sans-serif}
+.wbar{background:#33475b;color:#fff;padding:1.8mm 3mm;font-size:8.5pt;display:flex;gap:2.5mm;align-items:center}
+.wbar .wdot{width:2.2mm;height:2.2mm;border-radius:50%;background:#8fa3b5;flex:0 0 auto}
+.wbar .ttl{font-weight:700}
+.wbody{display:block;overflow:hidden}
+.wtree{float:left;width:47mm;background:#f2f6f9;border-right:1px solid #e0e8ef;padding:2mm 0}
+.ti{padding:1.1mm 3mm;font-size:8.5pt;color:#3c4c5c;display:flex;align-items:center;gap:1.5mm;white-space:nowrap}
+.ti.ind{padding-left:6mm}
+.ti.on{background:#1557b0;color:#fff;font-weight:700}
+.wpane{padding:3mm 4mm}
+.wbody:has(.wtree) .wpane{margin-left:47mm}
+.row{display:flex;align-items:center;gap:2mm;margin-bottom:2.2mm;flex-wrap:nowrap}
+.lbl{font-size:8.5pt;color:#4a5b6c;min-width:20mm}
+.fld{border:1px solid #c3d0dc;border-radius:3px;background:#fff;padding:1.1mm 2mm;font-size:8.5pt;color:#1b2733;min-width:26mm}
+.fld.wide{flex:1}
+.btn{display:inline-block;background:#e9eff6;border:1px solid #b7c6d4;border-radius:3px;padding:1.1mm 3.2mm;font-size:8.5pt;color:#1b2733}
+.btn.pri{background:#1557b0;border-color:#124a97;color:#fff;font-weight:700}
+.btn.red{background:#d92d20;border-color:#b42318;color:#fff;font-weight:700}
+.chk{width:2.8mm;height:2.8mm;border:1px solid #8fa3b5;border-radius:1px;display:inline-block;background:#fff;flex:0 0 auto}
+.chk.on{background:#1557b0;border-color:#1557b0}
+.tg{outline:1.6px dashed #d92d20;outline-offset:1.5px;border-radius:3px}
+.pin{display:inline-flex;width:4.4mm;height:4.4mm;border-radius:50%;background:#d92d20;color:#fff;font-size:7.5pt;font-weight:700;align-items:center;justify-content:center;flex:0 0 auto;font-family:"Noto Sans",sans-serif}
+.cap{font-size:8.8pt;color:#6b7c8d;margin:1mm 0 0;direction:rtl;text-align:right}
+.tbl{width:100%;border-collapse:collapse;font-size:10.5pt;margin:2mm 0 3mm}
+.tbl th,.tbl td{border:1px solid #dfe7ee;padding:2mm 3mm;text-align:right}
+.tbl th{background:#f2f6f9;font-weight:700;font-size:10pt;color:#3c4c5c}
+.tbl td.e{font-family:"Noto Sans",sans-serif;direction:ltr;text-align:left}
+/* cover */
+.band{height:4mm;background:linear-gradient(90deg,#1557b0,#0d9488);border-radius:2px;margin-bottom:8mm}
+.kicker{font-size:10.5pt;color:#0d9488;font-weight:700;letter-spacing:.5px;margin-bottom:3mm}
+.specs{display:grid;grid-template-columns:1fr 1fr;gap:2.5mm;margin:6mm 0 0}
+.spec{border:1px solid #dfe7ee;border-radius:5px;padding:2.5mm 3mm;background:#f8fafc}
+.spec .l{font-size:8.5pt;color:#7b8b9a;display:block;margin-bottom:.5mm}
+.spec .v{font-size:11pt;font-weight:700;color:#1b2733;direction:ltr;display:block;text-align:right}
+.chips{display:flex;gap:2mm;flex-wrap:wrap;margin-top:5mm}
+.chip{background:#eef3f8;border:1px solid #d7e1ea;border-radius:20px;padding:1.2mm 4mm;font-size:9.5pt;color:#3c4c5c}
+.sum{border:1px solid #d9e5f0;border-radius:6px;background:#fbfdff;padding:4mm 5mm;margin-top:7mm}
+.sum h3{font-size:12pt;margin-bottom:2mm}
+.sum ol{margin:0;padding-right:5mm;font-size:11pt;line-height:1.7}
+.sum li{margin-bottom:1.5mm}
+/* step map */
+.map{display:grid;grid-template-columns:1fr 1fr;gap:2.2mm;margin:3mm 0}
+.map div{border:1px solid #e2eaf1;border-radius:4px;padding:1.8mm 3mm;font-size:10pt;background:#fbfdfe}
+.map b{color:#1557b0;font-family:"Noto Sans",sans-serif;margin-left:1.5mm}
+/* problems */
+.prob{border:1px solid #e6edf3;border-radius:6px;padding:3mm 4mm;margin-bottom:3mm;background:#fcfdfe}
+.prob .q{font-weight:700;font-size:11.5pt;color:#b42318;margin-bottom:1mm}
+.prob .a{font-size:11pt;line-height:1.65;margin:0}
+</style>
+</head>
+<body>
+
+<!-- ============ 1 COVER ============ -->
+<div class="page">
+  <div class="band"></div>
+  <div class="kicker">دليل مختصر · من الصفر</div>
+  <h1>إعداد راوتر<br>MikroTik من الصفر</h1>
+  <p style="font-size:13pt;color:#3c4c5c;max-width:150mm">من ضبط المصنع، لحد ما الموبايل يفتح النت على شبكة 2.4 و 5 — خطوة خطوة، من غير كلام كتير.</p>
+
+  <div class="specs">
+    <div class="spec"><span class="l">الموديل</span><span class="v">hAP ac²</span></div>
+    <div class="spec"><span class="l">رقم البورد</span><span class="v">D52G-5HacD2HnD</span></div>
+    <div class="spec"><span class="l">نظام التشغيل</span><span class="v">RouterOS 6.49.10</span></div>
+    <div class="spec"><span class="l">الترخيص</span><span class="v">Level 6</span></div>
+    <div class="spec"><span class="l">الواي فاي</span><span class="v">2.4GHz + 5GHz</span></div>
+    <div class="spec"><span class="l">الرام / الأنوية</span><span class="v">256MB / 4 cores</span></div>
+  </div>
+
+  <div class="chips">
+    <span class="chip">٩ خطوات</span>
+    <span class="chip">١٢ صفحة</span>
+    <span class="chip">قراية ٥ دقايق</span>
+    <span class="chip">تنفيذ ٢٠ دقيقة تقريبًا</span>
+  </div>
+
+  <div class="sum">
+    <h3>الخلاصة في ٣ سطور</h3>
+    <ol>
+      <li>اضبط المصنع، وادخل على <span class="k">192.168.88.1</span> بـ <span class="k">admin</span> وباسورد فاضي.</li>
+      <li>حط كابل الشركة في <span class="k">ether1</span>، وتأكد إنه واخد IP.</li>
+      <li>سمّي الشبكتين وحط باسورد، وجرّب من الموبايل.</li>
+    </ol>
+  </div>
+
+  <div class="spacer"></div>
+  <div class="note"><b>الدليل ده متظبط على RouterOS 6.49.</b> لو حصل إن حد شغّال على نسخة 7، فيه خطوات بتختلف — كل حاجة مكتوبة هنا على نسخة 6.</div>
+  <div class="note" style="margin-bottom:12mm"><b>عن الرسومات:</b> اللي جاي رسومات توضيحية مش سكرين شوت حقيقي — بتوريك مكان الزرار والخانة في Winbox بالظبط. النص جوه الرسومات إنجليزي زي ما هو في البرنامج.</div>
+  <div class="foot"><span>إعداد راوتر MikroTik من الصفر</span><span>١</span></div>
+</div>
+
+<!-- ============ 2 BEFORE ============ -->
+<div class="page">
+  <div class="step-head" style="border-bottom:2px solid #eef3f8">
+    <div class="num" style="background:#0d9488;font-size:18pt">?</div>
+    <div>
+      <h2>قبل ما تبدأ</h2>
+      <p class="sub">اقرا الصفحة دي بس، وبعدها ابدأ على طول.</p>
+    </div>
+  </div>
+
+  <h3>هتحتاج إيه</h3>
+  <ul class="plain">
+    <li>لابتوب ويندوز عليه <b>Winbox</b> — موجود عندك.</li>
+    <li>كابل شبكة قصير، من اللابتوب للراوتر.</li>
+    <li>كابل الإنترنت اللي جاي من راوتر الشركة.</li>
+    <li>اسم شبكة وباسورد قوي لكل شبكة (2.4 و 5) — جهّزهم قبل ما تبدأ.</li>
+  </ul>
+
+  <h3>الخطة كلها في نظرة</h3>
+  <div class="map">
+    <div><b>١</b> ضبط المصنع</div>
+    <div><b>٢</b> الدخول الأول</div>
+    <div><b>٣</b> باسورد admin</div>
+    <div><b>٤</b> كابل الشركة + IP</div>
+    <div><b>٥</b> تأكيد الـ NAT</div>
+    <div><b>٦</b> ضبط الواي فاي</div>
+    <div><b>٧</b> الساعة</div>
+    <div><b>٨</b> الاختبار</div>
+    <div><b>٩</b> تغيير عنوان الراوتر (اختياري)</div>
+    <div><b>!</b> لو حصلت مشكلة</div>
+  </div>
+
+  <h3>أرقام تحفظها</h3>
+  <table class="tbl">
+    <tr><th style="width:45%">الحاجة</th><th>القيمة</th></tr>
+    <tr><td>عنوان الراوتر بعد الريسِت</td><td class="e">192.168.88.1</td></tr>
+    <tr><td>اليوزر</td><td class="e">admin</td></tr>
+    <tr><td>الباسورد أول مرة</td><td>فاضي (مفيش)</td></tr>
+    <tr><td>بورت الإنترنت (كابل الشركة)</td><td class="e">ether1</td></tr>
+    <tr><td>بورتات اللابتوب / الأجهزة</td><td class="e">ether2 – ether5</td></tr>
+  </table>
+
+  <div class="warn"><b>خد بالك:</b> ضبط المصنع بيمسح كل حاجة على الراوتر — أي شبكة أو يوزر أو إعداد قديم هيروح خلاص.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>قبل ما تبدأ</span><span>٢</span></div>
+</div>
+<!-- ============ 3 STEP 1 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">1</div>
+    <div>
+      <h2>ضبط المصنع من Winbox</h2>
+      <p class="sub">نمسح الإعداد القديم المتلخبط ونرجع الراوتر زي ما طلع من الكرتونة.</p>
+    </div>
+  </div>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="wdot"></span><span class="ttl">Winbox — 192.168.88.1</span></div>
+    <div class="wbody">
+      <div class="wtree">
+        <div class="ti">Quick Set</div>
+        <div class="ti">Interfaces</div>
+        <div class="ti">Wireless</div>
+        <div class="ti">Bridge</div>
+        <div class="ti">IP</div>
+        <div class="ti">System</div>
+        <div class="ti ind">Identity</div>
+        <div class="ti ind">Clock</div>
+        <div class="ti ind">Users</div>
+        <div class="ti ind on tg"><span class="pin">1</span><span>Reset Configuration</span></div>
+        <div class="ti">Files</div>
+        <div class="ti">Log</div>
+      </div>
+      <div class="wpane" style="background:#fbfdfe;color:#8fa3b5;font-size:9pt;display:flex;align-items:center;justify-content:center">
+        (نافذة الراوتر)
+      </div>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>في Winbox، من القائمة اللي على الشمال، اضغط <span class="k">System</span> عشان تتفتح.</li>
+    <li>دوس <span class="k">Reset Configuration</span> — هتفتح نافذة صغيرة.</li>
+    <li>سيب الخيارات زي ما هي. <b>مهم:</b> خلي <span class="k">No Default Configuration</span> من غير علامة، عشان الراوتر يرجع بإعداداته الافتراضية (وفيها 192.168.88.1).</li>
+    <li>دوس الزرار الأحمر <span class="k">Reset Configuration</span>، وبعدين <span class="k">OK</span>.</li>
+    <li>استنى دقيقة تقريبًا لحد ما الراوتر يرجع يشتغل، وقفل Winbox وافتحه تاني.</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Reset Configuration</span></div>
+    <div class="wpane">
+      <div class="row"><span class="tg" style="display:inline-flex;align-items:center;gap:1.5mm;padding:.4mm 1mm"><span class="chk"></span><span class="pin">2</span></span><span style="font-size:8.5pt">No Default Configuration</span></div>
+      <div class="row"><span class="chk"></span><span style="font-size:8.5pt">Do Not Backup</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:3mm;gap:2mm">
+        <span class="btn">Cancel</span>
+        <span class="btn red tg"><span class="pin">3</span>&nbsp;Reset Configuration</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">٢ = تسيبها فاضية &nbsp;·&nbsp; ٣ = الزرار الأحمر اللي بيعمل الريسِت.</p>
+
+  <div class="spacer"></div>
+  <div class="tip"><b>لو مش لاقي الراوتر بعد الريسِت:</b> افتح Winbox، دوس <span class="k">Neighbors</span>، هتلاقي الراوتر بالـ MAC — دوس عليه وهيدخّلك على طول.</div>
+  <div class="foot"><span>الخطوة ١ — ضبط المصنع</span><span>٣</span></div>
+</div>
+
+<!-- ============ 4 STEP 2 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">2</div>
+    <div>
+      <h2>الدخول الأول</h2>
+      <p class="sub">ندخل على الراوتر بعنوانه الافتراضي، من غير باسورد.</p>
+    </div>
+  </div>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Winbox</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Connect To</span><span class="fld wide tg"><span class="pin">1</span>&nbsp;192.168.88.1</span></div>
+      <div class="row"><span class="lbl">Login</span><span class="fld">admin</span></div>
+      <div class="row"><span class="lbl">Password</span><span class="fld" style="color:#9aa9b7">(سيبها فاضية)</span></div>
+      <div class="row" style="margin-top:3mm;gap:2mm">
+        <span class="btn pri tg"><span class="pin">2</span>&nbsp;Connect</span>
+        <span class="btn">Neighbors</span>
+        <span class="btn">Saved</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = العنوان &nbsp;·&nbsp; ٢ = اضغط Connect.</p>
+
+  <ol class="steps">
+    <li>وصّل كابل الشبكة من اللابتوب في أي بورت من <span class="k">ether2</span> لـ <span class="k">ether5</span>. <b>مش ether1</b> — ده بيتحجز لكابل الشركة في الخطوة ٤.</li>
+    <li>افتح Winbox. في خانة <span class="k">Connect To</span> اكتب <span class="k">192.168.88.1</span>.</li>
+    <li>في <span class="k">Login</span> اكتب <span class="k">admin</span>، وسيب <span class="k">Password</span> فاضية.</li>
+    <li>دوس <span class="k">Connect</span>. أول مرة ممكن Winbox يقولك إن الراوتر جديد — دوس <span class="k">OK</span> وكمل.</li>
+  </ol>
+
+  <div class="note"><b>لو العنوان مش شغال:</b> اللابتوب ممكن ميكونش واخد IP من الراوتر. في الحالة دي استخدم <span class="k">Neighbors</span> من شاشة Winbox الأولى: هتلاقي الراوتر بالـ MAC بتاعه، دوس عليه وهيدخلك على طول من غير ما تكتب عنوان.</div>
+
+  <div class="warn"><b>مهم:</b> الراوتر دلوقتي من غير باسورد — أي حد على الشبكة يقدر يدخل عليه. الخطوة اللي بعدها على طول.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٢ — الدخول الأول</span><span>٤</span></div>
+</div>
+
+<!-- ============ 5 STEP 3 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">3</div>
+    <div>
+      <h2>باسورد admin</h2>
+      <p class="sub">أول حاجة بعد الدخول: تقفل الباب على حد غيرك.</p>
+    </div>
+  </div>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Password — admin</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Old Password</span><span class="fld wide" style="color:#9aa9b7">(فاضي)</span></div>
+      <div class="row"><span class="lbl">New Password</span><span class="fld wide tg"><span class="pin">1</span>&nbsp;••••••••</span></div>
+      <div class="row"><span class="lbl">Confirm</span><span class="fld wide tg"><span class="pin">2</span>&nbsp;••••••••</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:3mm;gap:2mm">
+        <span class="btn">Cancel</span>
+        <span class="btn pri tg"><span class="pin">3</span>&nbsp;Apply</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ و ٢ = نفس الباسورد في الخانتين &nbsp;·&nbsp; ٣ = Apply.</p>
+
+  <ol class="steps">
+    <li>من الشجرة: <span class="k">System</span> ← <span class="k">Password</span>.</li>
+    <li>سيب <span class="k">Old Password</span> فاضية (دلوقتي مفيش باسورد).</li>
+    <li>اكتب الباسورد الجديد في <span class="k">New Password</span>، ونفسه في <span class="k">Confirm Password</span>.</li>
+    <li>دوس <span class="k">Apply</span>، وبعدها <span class="k">OK</span>.</li>
+    <li>اكتب الباسورد في مكان آمن عندك — مش على ورقة على المكتب.</li>
+  </ol>
+
+  <div class="tip"><b>باسورد قوي:</b> ١٢ حرف على الأقل، فيهم حروف كبيرة وصغيرة وأرقام ورمز. بلاش اسم المحل أو رقم الموبايل.</div>
+
+  <div class="warn"><b>لو نسيت الباسورد بعدين:</b> مفيش طريقة ترجّعه. الحل الوحيد ضبط مصنع من زرار <span class="k">reset</span> اللي في الراوتر، وتبدأ من الخطوة ١.</div>
+
+  <div class="note"><b>طريقة تانية لنفس الحاجة:</b> <span class="k">System</span> ← <span class="k">Users</span> ← دوس مرتين على <span class="k">admin</span> ← اكتب الباسورد في الخانتين ← <span class="k">Apply</span>.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٣ — باسورد admin</span><span>٥</span></div>
+</div>
+
+<!-- ============ 6 STEP 4 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">4</div>
+    <div>
+      <h2>كابل الشركة و IP</h2>
+      <p class="sub">الراوتر ياخد إنترنت من راوتر الشركة على بورت 1.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>وصّل كابل الإنترنت الجاي من راوتر الشركة في <span class="k">ether1</span> (البورت الأول، مكتوب عليه <span class="k">1</span>).</li>
+    <li>روح <span class="k">IP</span> ← <span class="k">DHCP Client</span>.</li>
+    <li>المفروض تلاقي سطر على <span class="k">ether1</span> وحالة <span class="k">Status</span> مكتوب فيها <span class="k">bound</span>.</li>
+    <li>لو القايمة فاضية: دوس <span class="k">+</span> ← <span class="k">Interface</span>: <span class="k">ether1</span> ← <span class="k">Apply</span> ← <span class="k">OK</span>.</li>
+    <li>دوس مرتين على السطر عشان تشوف اللي الراوتر خده: <span class="k">Address</span> و <span class="k">Gateway</span>.</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">DHCP Client</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:22mm">Interface</span><span style="width:34mm">Address</span><span style="width:20mm">Status</span><span>Use Peer DNS</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:22mm;font-weight:700">ether1</span>
+        <span style="width:34mm">192.168.1.34/24</span>
+        <span style="width:20mm;color:#0d9488;font-weight:700">bound</span>
+        <span><span class="chk on"></span></span>
+        <span class="pin">1</span>
+      </div>
+      <div class="row" style="margin-top:2mm;gap:2mm">
+        <span class="btn">+</span><span class="btn">−</span><span class="btn">Enable</span><span class="btn">Comment</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = السطر ده هو اللي لازم يكون موجود وحالته <span class="k">bound</span>. الأرقام عندك هتختلف.</p>
+
+  <div class="tip"><b>لو الحالة <span class="k">searching</span> ومبتتحولش لـ bound:</b> الكابل مش واصل، أو الشركة مش بتدي IP. جرّب بورت تاني في راوتر الشركة، وشوف كابل تاني.</div>
+
+  <div class="warn"><b>خد بالك:</b> متحطّش كابل الشركة في <span class="k">ether2–ether5</span>. البورتات دي بتاعة شبكتك الداخلية، ولو الشركة بعتت IP عليها هتلخبط الراوتر.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٤ — كابل الشركة و IP</span><span>٦</span></div>
+</div>
+<style>
+.tabs{display:flex;border-bottom:1px solid #dde6ee;background:#f7fafc}
+.tab{padding:1.3mm 3mm;font-size:8pt;color:#4a5b6c;border-right:1px solid #e4ecf3}
+.tab.on{background:#fff;font-weight:700;color:#1557b0;box-shadow:inset 0 -2px 0 #1557b0}
+</style>
+
+<!-- ============ 7 STEP 5 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">5</div>
+    <div>
+      <h2>تأكيد الـ NAT</h2>
+      <p class="sub">القاعدة اللي بتخلي كل الأجهزة تخرج على الإنترنت.</p>
+    </div>
+  </div>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Firewall</span></div>
+    <div class="tabs">
+      <span class="tab">Filter Rules</span><span class="tab on">NAT</span><span class="tab">Mangle</span><span class="tab">Raw</span><span class="tab">Service Ports</span>
+    </div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:44mm">Comment</span><span style="width:16mm">Chain</span><span style="width:26mm">Out. Interface</span><span>Action</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:44mm;font-weight:700">defconf: masquerade</span>
+        <span style="width:16mm">srcnat</span>
+        <span style="width:26mm">ether1</span>
+        <span style="color:#0d9488;font-weight:700">masquerade</span>
+        <span class="pin">1</span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = القاعدة دي لازم تكون موجودة. لو موجودة، خلاص — عدّي للخطوة اللي بعدها.</p>
+
+  <ol class="steps">
+    <li>روح <span class="k">IP</span> ← <span class="k">Firewall</span> ← تبويب <span class="k">NAT</span>.</li>
+    <li>لو لقيت سطر <span class="k">defconf: masquerade</span> و <span class="k">Out. Interface</span> = <span class="k">ether1</span>، يبقى تمام.</li>
+    <li>لو مش موجود: دوس <span class="k">+</span>، وفي تبويب <span class="k">General</span> اختار <span class="k">Chain</span> = <span class="k">srcnat</span> و <span class="k">Out. Interface</span> = <span class="k">ether1</span>.</li>
+    <li>روح تبويب <span class="k">Action</span>، واختار <span class="k">Action</span> = <span class="k">masquerade</span>، وبعدين <span class="k">Apply</span> و <span class="k">OK</span>.</li>
+  </ol>
+
+  <div class="note"><b>ليه الخطوة دي؟</b> الأجهزة اللي على شبكتك عناوينها داخلية. القاعدة دي بتخلي الراوتر يخرج بالإنترنت بعنوانه هو، ويوزّع الردود على الأجهزة تاني. من غيرها الواي فاي هيشتغل والشبكة هتظهر، بس مفيش نت.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٥ — الـ NAT</span><span>٧</span></div>
+</div>
+
+<!-- ============ 8 STEP 6 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">6</div>
+    <div>
+      <h2>الواي فاي: شبكة 2.4 وشبكة 5</h2>
+      <p class="sub">باسورد قوي، واسمين مختلفين تعرف تفرّق بينهم.</p>
+    </div>
+  </div>
+
+  <h3>أولًا: الباسورد</h3>
+  <ol class="steps" style="margin-bottom:2mm">
+    <li><span class="k">Wireless</span> ← تبويب <span class="k">Security Profiles</span> ← دوس مرتين على <span class="k">default</span>.</li>
+    <li>في <span class="k">WPA2 Pre-Shared Key</span> اكتب الباسورد اللي هتستخدمه.</li>
+    <li>في <span class="k">Authentication Types</span> سيب <span class="k">wpa2-psk</span> بس، وبعدين <span class="k">Apply</span> و <span class="k">OK</span>.</li>
+  </ol>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Security Profile &lt;default&gt;</span></div>
+    <div class="tabs"><span class="tab on">General</span><span class="tab">Static Keys</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Mode</span><span class="fld wide">dynamic keys</span></div>
+      <div class="row"><span class="lbl">Auth. Types</span><span class="fld wide" style="display:flex;gap:3mm;align-items:center">
+        <span style="display:flex;gap:1mm;align-items:center"><span class="chk"></span>wpa-psk</span>
+        <span class="tg" style="display:flex;gap:1mm;align-items:center;padding:.3mm 1mm"><span class="chk on"></span>wpa2-psk<span class="pin">1</span></span>
+      </span></div>
+      <div class="row"><span class="lbl">Pre-Shared Key</span><span class="fld wide tg"><span class="pin">2</span>&nbsp;••••••••••</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:2mm;gap:2mm"><span class="btn">Cancel</span><span class="btn pri">Apply</span></div>
+    </div>
+  </div>
+  <p class="cap">١ = wpa2 بس &nbsp;·&nbsp; ٢ = الباسورد.</p>
+
+  <h3 style="margin-top:2mm">ثانيًا: اسم كل شبكة</h3>
+  <ol class="steps">
+    <li><span class="k">Wireless</span> ← تبويب <span class="k">Interfaces</span> ← دوس مرتين على <span class="k">wlan1</span>.</li>
+    <li>في خانة <span class="k">SSID</span> اكتب اسم شبكة 2.4 (مثال: <span class="k">Cafe-2.4</span>)، وسيب <span class="k">Security Profile</span> = <span class="k">default</span> ← <span class="k">Apply</span>.</li>
+    <li>اعمل نفس الحاجة مع <span class="k">wlan2</span>، بس باسم مختلف (مثال: <span class="k">Cafe-5G</span>).</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Wireless</span></div>
+    <div class="tabs"><span class="tab on">Interfaces</span><span class="tab">Security Profiles</span><span class="tab">Access List</span><span class="tab">Registration</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:18mm">Name</span><span style="width:40mm">SSID</span><span style="width:26mm">Security Profile</span><span>Band</span>
+      </div>
+      <div class="row tg" style="padding:1.2mm 0"><span style="width:18mm;font-weight:700">wlan1</span><span style="width:40mm">Cafe-2.4</span><span style="width:26mm">default</span><span>2GHz-b/g/n<span class="pin">1</span></span></div>
+      <div class="row tg" style="padding:1.2mm 0"><span style="width:18mm;font-weight:700">wlan2</span><span style="width:40mm">Cafe-5G</span><span style="width:26mm">default</span><span>5GHz-a/n/ac<span class="pin">2</span></span></div>
+    </div>
+  </div>
+  <p class="cap">١ و ٢ = الاتنين ليهم نفس الباسورد، وأي واحد فيهم بيطلّع نت.</p>
+
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٦ — الواي فاي</span><span>٨</span></div>
+</div>
+
+<!-- ============ 9 STEP 7 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">7</div>
+    <div>
+      <h2>الساعة والتوقيت</h2>
+      <p class="sub">ساعة مظبوطة معناها لوجات مفهومة وشهادات شغالة.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li><span class="k">System</span> ← <span class="k">Clock</span>.</li>
+    <li>في <span class="k">Time Zone</span> اختار <span class="k">Africa/Cairo</span> (أو القاهرة لو مكتوبة كده) ← <span class="k">Apply</span>.</li>
+    <li>بعدها <span class="k">System</span> ← <span class="k">NTP Client</span>، وعلّم على <span class="k">Enabled</span>.</li>
+    <li>لو خانة <span class="k">Servers</span> فاضية، اكتب <span class="k">pool.ntp.org</span> ← <span class="k">Apply</span>.</li>
+    <li>ارجع لـ <span class="k">Clock</span> وتأكد إن الوقت بقى صح (لو لسه غلط، استنى دقيقة).</li>
+  </ol>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Clock</span></div>
+    <div class="wpane">
+      <div class="row"><span class="lbl">Time</span><span class="fld wide">15:24:07</span></div>
+      <div class="row"><span class="lbl">Date</span><span class="fld wide">jan/01/2027</span></div>
+      <div class="row"><span class="lbl">Time Zone</span><span class="fld wide tg"><span class="pin">1</span>&nbsp;Africa/Cairo</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:2mm;gap:2mm"><span class="btn">Cancel</span><span class="btn pri">Apply</span></div>
+    </div>
+  </div>
+  <p class="cap">١ = المنطقة الزمنية.</p>
+
+  <div class="win" style="max-width:120mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">NTP Client</span></div>
+    <div class="wpane">
+      <div class="row"><span class="chk on"></span><span class="tg" style="display:inline-flex;padding:.4mm 1mm"><span class="pin">2</span></span><span style="font-size:8.5pt">Enabled</span></div>
+      <div class="row"><span class="lbl">Mode</span><span class="fld">unicast</span></div>
+      <div class="row"><span class="lbl">Servers</span><span class="fld wide tg"><span class="pin">3</span>&nbsp;pool.ntp.org</span></div>
+      <div class="row" style="justify-content:flex-end;margin-top:2mm;gap:2mm"><span class="btn">Cancel</span><span class="btn pri">Apply</span></div>
+    </div>
+  </div>
+  <p class="cap">٢ = فعّلها &nbsp;·&nbsp; ٣ = سيرفر الوقت.</p>
+
+  <div class="tip"><b>ليه؟</b> لو الساعة غلط، اللوجات بتتقرا بالمقلوب، وسجلات الواي فاي بتتلخبط. ولو عملت شبكة ضيوف أو صفحة دخول بعدين، الشهادات محتاجة وقت صح.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٧ — الساعة</span><span>٩</span></div>
+</div>
+<!-- ============ 10 STEP 8 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num">8</div>
+    <div>
+      <h2>الاختبار</h2>
+      <p class="sub">أهم خطوة: نتأكد إن الشغل كله ماشي، قبل ما تسيب الراوتر.</p>
+    </div>
+  </div>
+
+  <ol class="steps">
+    <li>من الموبايل، افتح الواي فاي واختار شبكة <b>2.4</b>، واكتب الباسورد.</li>
+    <li>افتح أي موقع. لو فتح، يبقى الشبكة دي شغالة.</li>
+    <li>اقفل الواي فاي وافتحه تاني، واختار شبكة <b>5</b>، وجرّب موقع تاني.</li>
+    <li>ارجع للابتوب: <span class="k">IP</span> ← <span class="k">DHCP Server</span> ← تبويب <span class="k">Leases</span>. المفروض تلاقي الموبايل واخد IP.</li>
+  </ol>
+
+  <div class="win">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">DHCP Server</span></div>
+    <div class="tabs"><span class="tab">DHCP</span><span class="tab on">Leases</span><span class="tab">Networks</span><span class="tab">Options</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:34mm">Address</span><span style="width:30mm">MAC Address</span><span style="width:24mm">Host Name</span><span>Status</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:34mm;font-weight:700">192.168.88.254</span>
+        <span style="width:30mm">A4:2B:8C:..:7F</span>
+        <span style="width:24mm">iPhone</span>
+        <span style="color:#0d9488;font-weight:700">bound<span class="pin">1</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = الموبايل ظهر في القايمة وواخد عنوان — يبقى الراوتر شايفه وبيديله IP.</p>
+
+  <table class="tbl">
+    <tr><th style="width:55%">اللي بتشوفه</th><th>معناه</th></tr>
+    <tr><td>الموبايل واخد IP والموقع بيفتح</td><td>تمام — خلّصت</td></tr>
+    <tr><td>الموبايل واخد IP والموقع مش بيفتح</td><td>راجع NAT (خطوة ٥) وكابل الشركة (خطوة ٤)</td></tr>
+    <tr><td>الموبايل مش واخد IP خالص</td><td>راجع DHCP Server على <span class="k">bridge</span> والواي فاي جوّه الـ bridge</td></tr>
+  </table>
+
+  <div class="tip"><b>اختبار سريع كمان:</b> من اللابتوب وأنت متصل بالراوتر، جرّب تفتح موقع. لو اللابتوب فتح والموبايل لأ، المشكلة في الواي فاي مش في الإنترنت.</div>
+  <div class="note"><b>أنهي شبكة لأجهزة إيه؟</b> 2.4 بيوصل أبعد، و5 أسرع بس مداه أقصر. خلي القريب على 5، والبعيد على 2.4.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٨ — الاختبار</span><span>١٠</span></div>
+</div>
+
+<!-- ============ 11 STEP 9 ============ -->
+<div class="page">
+  <div class="step-head">
+    <div class="num opt">9</div>
+    <div>
+      <h2>تغيير عنوان الراوتر <span style="font-size:11pt;color:#0d9488">(اختياري)</span></h2>
+      <p class="sub">لو عايز عنوان غير 192.168.88.1 — مثلاً عشان ميتعارضش مع شبكة تانية.</p>
+    </div>
+  </div>
+
+  <div class="warn" style="margin-top:0"><b>اقرا الأول:</b> التغيير ده بيفصل الـ Winbox عنك في الآخر — ده طبيعي، هترجع تدخل بالعنوان الجديد. ولو سبت خطوة ناقصة، هتحتاج تدخل بالـ MAC من <span class="k">Neighbors</span>. لو مش محتاجه، سيبه زي ما هو وعدّي.</div>
+
+  <ol class="steps" style="margin-top:4mm">
+    <li><b>الأول</b> — <span class="k">IP</span> ← <span class="k">Pool</span>: دوس مرتين على الـ pool اللي موجود، وغيّر <span class="k">Addresses</span> لـ <span class="k">192.168.10.10-192.168.10.254</span> ← <span class="k">Apply</span>.</li>
+    <li><b>بعدها</b> — <span class="k">IP</span> ← <span class="k">DHCP Server</span> ← تبويب <span class="k">Networks</span>: غيّر <span class="k">Address</span> لـ <span class="k">192.168.10.0/24</span> و <span class="k">Gateway</span> لـ <span class="k">192.168.10.1</span> ← <span class="k">Apply</span>.</li>
+    <li><b>في الآخر</b> — <span class="k">IP</span> ← <span class="k">Addresses</span>: دوس مرتين على <span class="k">192.168.88.1/24</span>، وغيّرها لـ <span class="k">192.168.10.1/24</span> ← <span class="k">Apply</span>.</li>
+    <li>هتلاقي Winbox قفل. افتحه تاني واكتب <span class="k">192.168.10.1</span>.</li>
+  </ol>
+
+  <div class="win" style="max-width:130mm">
+    <div class="wbar"><span class="wdot"></span><span class="ttl">Address List</span></div>
+    <div class="wpane">
+      <div class="row" style="gap:1mm;font-size:8pt;color:#6b7c8d;border-bottom:1px solid #e0e8ef;padding-bottom:1.2mm">
+        <span style="width:44mm">Address</span><span style="width:24mm">Network</span><span>Interface</span>
+      </div>
+      <div class="row tg" style="padding:1.4mm 0">
+        <span style="width:44mm;font-weight:700">192.168.88.1/24</span>
+        <span style="width:24mm">192.168.88.0</span>
+        <span>bridge<span class="pin">1</span></span>
+      </div>
+    </div>
+  </div>
+  <p class="cap">١ = العنوان ده هو اللي بتغيّره في الخطوة الأخيرة.</p>
+
+  <div class="note"><b>ليه بالترتيب ده؟</b> لو غيّرت عنوان الراوتر الأول، هتقطع الاتصال بيه قبل ما تكمّل باقي الخطوات. فبنعدّل الـ pool والشبكة الأول، وعنوان الراوتر في الآخر.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>الخطوة ٩ — تغيير العنوان</span><span>١١</span></div>
+</div>
+
+<!-- ============ 12 PROBLEMS ============ -->
+<div class="page">
+  <div class="step-head" style="border-bottom:2px solid #eef3f8">
+    <div class="num" style="background:#b42318;font-size:22pt">!</div>
+    <div>
+      <h2>لو حصلت مشكلة</h2>
+      <p class="sub">أشهر ٥ حالات، وحلّها في سطرين.</p>
+    </div>
+  </div>
+
+  <div class="prob">
+    <div class="q">الراوتر مش ظاهر في Winbox</div>
+    <p class="a">دوس <span class="k">Neighbors</span> وادخل بالـ MAC. وتأكد إن كابل اللابتوب في <span class="k">ether2–ether5</span> مش <span class="k">ether1</span>. وجرّب تقفل الواي فاي على اللابتوب عشان ميدوّرش على شبكة تانية.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">الواي فاي شغال بس مفيش إنترنت</div>
+    <p class="a">شوف <span class="k">IP</span> ← <span class="k">DHCP Client</span>: لازم <span class="k">ether1</span> يبقى <span class="k">bound</span>. وشوف <span class="k">IP</span> ← <span class="k">Firewall</span> ← <span class="k">NAT</span>: لازم قاعدة <span class="k">masquerade</span> على <span class="k">ether1</span>. الاتنين تمام ومافيش نت؟ يبقى المشكلة من الشركة.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">الموبايل واخد عنوان 169.254.x.x</div>
+    <p class="a">معناها إنه مش لاقي سيرفر DHCP. شوف <span class="k">IP</span> ← <span class="k">DHCP Server</span>: لازم يكون فيه سيرفر على <span class="k">bridge</span>. وشوف <span class="k">Bridge</span> ← <span class="k">Ports</span>: <span class="k">wlan1</span> و <span class="k">wlan2</span> لازم يكونوا جوّه الـ bridge.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">النت بطيء أو بيقطع على 2.4</div>
+    <p class="a">من <span class="k">Wireless</span> ← <span class="k">wlan1</span>: خلي <span class="k">Channel Width</span> = <span class="k">20MHz</span>، وغيّر <span class="k">Frequency</span> لقناة بعيدة عن زحمة (1 أو 6 أو 11). الأجهزة القريبة خلّيها على 5.</p>
+  </div>
+
+  <div class="prob">
+    <div class="q">نسيت باسورد admin</div>
+    <p class="a">مفيش استرجاع. افصل الكهربا، دوس زرار <span class="k">reset</span> وانت بتحط الكهربا تاني، وفضل داسي لحد ما لمبة الواي فاي ترمش، وبعدها سيبها. الراوتر هيرجع لضبط المصنع — ابدأ من الخطوة ١.</p>
+  </div>
+
+  <div class="tip" style="margin-top:4mm"><b>قاعدة عامة:</b> أي حاجة مش شغالة، ابدأ من الأول بالترتيب: كابل الشركة في <span class="k">ether1</span> ← <span class="k">DHCP Client</span> واخد IP ← <span class="k">NAT</span> موجود ← الواي فاي جوّه الـ <span class="k">bridge</span>. ٩٠٪ من المشاكل بتتحل في الأربع نقط دول.</div>
+
+  <div class="spacer"></div>
+  <div class="foot"><span>لو حصلت مشكلة</span><span>١٢</span></div>
+</div>
+
+</body>
+</html>
